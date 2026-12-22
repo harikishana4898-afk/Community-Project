@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1 data-i18n="hero_title">Public Grievance & Civic Issue Reporting System</h1>
+  <p data-i18n="hero_sub">Report potholes, water leaks, broken streetlights, or sanitation issues in under 60 seconds and track municipal resolution transparently.</p>
+  <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1rem;">
+    <a class="btn btn-saffron" href="/citizen/submit" data-i18n="report_cta">Report Civic Issue</a>
+    <a class="btn btn-emerald" href="/citizen/chatbot" data-i18n="chatbot_cta">Ask Civic AI Assistant</a>
+  </div>
+</section>
+
+<div class="grid">
+  <div class="card"><div class="stat-num">{{ stats.total }}</div><div>Total Grievances</div></div>
+  <div class="card"><div class="stat-num">{{ stats.open }}</div><div>Open Issues</div></div>
+  <div class="card"><div class="stat-num">{{ stats.resolved }}</div><div>Resolved</div></div>
+  <div class="card"><div class="stat-num" style="color:#dc2626;">{{ stats.overdue }}</div><div>SLA Overdue</div></div>
+</div>
+
+<div class="card">
+  <h2>Track Grievance by Ticket ID</h2>
+  <form method="get" action="/" class="inline-form">
+    <input type="text" name="ticket" placeholder="Enter Ticket ID (e.g. NM-2026-0001)" required />
+    <button type="submit" class="btn">Track Status</button>
+  </form>
+  {% if track_error %}
+    <div class="alert-error" style="margin-top:0.75rem;">{{ track_error }}</div>
+  {% endif %}
+  {% if tracked %}
+    <div style="margin-top:1rem; padding-top:1rem; border-top:1px solid var(--border);">
+      <strong>{{ tracked.ticket_code }}</strong> — {{ tracked.title }}
+      <span class="badge badge-{{ tracked.status }}">{{ tracked.status }}</span>
+      {% if tracked.is_overdue %}<span class="badge badge-overdue">OVERDUE</span>{% endif %}
+      <p>{{ tracked.department }} | {{ tracked.ward }} (PIN {{ tracked.pin_code }})</p>
+      <a class="btn btn-outline" href="/grievance/{{ tracked.ticket_code }}">View Full Timeline</a>
+    </div>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2>Top Public Ward Grievances</h2>
+  {% for g in recent_public %}
+    <div style="padding:0.75rem 0; border-bottom:1px solid var(--border);">
+      <a href="/grievance/{{ g.ticket_code }}"><strong>{{ g.ticket_code }}: {{ g.title }}</strong></a>
+      <span class="badge badge-{{ g.status }}">{{ g.status }}</span>
+      {% if g.is_overdue %}<span class="badge badge-overdue">OVERDUE</span>{% endif %}
+      <div style="color:var(--muted); font-size:0.9rem;">
+        {{ g.category }} • {{ g.ward }} (PIN {{ g.pin_code }}) • 👍 {{ g.upvote_count }} Me Too
+      </div>
+    </div>
+  {% else %}
+    <p>No public grievances yet. Be the first to report a civic issue.</p>
+  {% endfor %}
+</div>
+{% endblock %}

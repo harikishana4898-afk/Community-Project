@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1rem;">
+  <h1>Welcome, {{ user.full_name }}</h1>
+  <div style="display:flex; gap:0.5rem;">
+    <a class="btn btn-saffron" href="/citizen/submit">+ Report New Issue</a>
+    <a class="btn btn-emerald" href="/citizen/chatbot">Civic AI Assistant</a>
+  </div>
+</div>
+
+<div class="card">
+  <h2>My Submitted Grievances</h2>
+  {% for g in my_grievances %}
+    <div style="padding:0.75rem 0; border-bottom:1px solid var(--border);">
+      <a href="/grievance/{{ g.ticket_code }}"><strong>{{ g.ticket_code }} — {{ g.title }}</strong></a>
+      <span class="badge badge-{{ g.status }}">{{ g.status }}</span>
+      {% if g.is_overdue %}<span class="badge badge-overdue">OVERDUE</span>{% endif %}
+      <div style="color:var(--muted); font-size:0.9rem;">{{ g.department }} • {{ g.ward }} (PIN {{ g.pin_code }})</div>
+    </div>
+  {% else %}
+    <p>You haven't filed any grievances yet.</p>
+  {% endfor %}
+</div>
+
+<div class="card">
+  <h2>Public Ward Issues (Community Board)</h2>
+  {% for g in ward_issues %}
+    <div style="padding:0.75rem 0; border-bottom:1px solid var(--border);">
+      <a href="/grievance/{{ g.ticket_code }}"><strong>{{ g.ticket_code }} — {{ g.title }}</strong></a>
+      <span class="badge badge-{{ g.status }}">{{ g.status }}</span>
+      <div style="color:var(--muted); font-size:0.9rem;">{{ g.category }} • {{ g.ward }} • 👍 {{ g.upvote_count }} Me Too</div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

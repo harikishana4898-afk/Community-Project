@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>{{ grievance.ticket_code }} — {{ grievance.title }}</h1>
+  <p>
+    <span class="badge badge-{{ grievance.status }}">{{ grievance.status }}</span>
+    {% if grievance.is_overdue %}<span class="badge badge-overdue">SLA OVERDUE</span>{% endif %}
+    <strong>Priority:</strong> {{ grievance.priority }}/5 • <strong>👍 Me Too:</strong> {{ grievance.upvote_count }}
+  </p>
+  <p><strong>Department:</strong> {{ grievance.department }} | <strong>Ward:</strong> {{ grievance.ward }} (PIN {{ grievance.pin_code }})</p>
+  {% if grievance.landmark %}<p><strong>Landmark:</strong> {{ grievance.landmark }}</p>{% endif %}
+  <p>{{ grievance.description }}</p>
+  {% if grievance.officer_remarks %}
+    <div style="background:#f0fdf4; padding:0.75rem; border-radius:8px; border:1px solid #bbf7d0;">
+      <strong>Officer Remarks:</strong> {{ grievance.officer_remarks }}
+    </div>
+  {% endif %}
+  {% if grievance.before_image_path %}
+    <h3>Before Photo</h3>
+    <img class="evidence-img" src="/uploads/{{ grievance.before_image_path }}" alt="Citizen uploaded civic issue photo" />
+  {% endif %}
+  {% if grievance.after_image_path %}
+    <h3>After Photo (Proof of Resolution)</h3>
+    <img class="evidence-img" src="/uploads/{{ grievance.after_image_path }}" alt="Officer resolution proof photo" />
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2>Updates & Comments</h2>
+  {% for c in comments %}
+    <div style="padding:0.6rem 0; border-bottom:1px solid var(--border);">
+      <strong>{{ c.author_name }}</strong> ({{ c.author_role }}): {{ c.body }}
+    </div>
+  {% else %}
+    <p>No comments yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

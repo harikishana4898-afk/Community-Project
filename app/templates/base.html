@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}NagarMitra — Public Grievance Portal{% endblock %}</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="tricolor-bar"></div>
+  <nav class="navbar">
+    <a href="{% if user %}{% if user.role in ['officer', 'admin'] %}/officer/dashboard{% else %}/citizen/dashboard{% endif %}{% else %}/{% endif %}" data-i18n="brand">
+      NagarMitra Civic Portal
+    </a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/citizen/chatbot">AI Assistant</a>
+      {% if user %}
+        {% if user.role in ['officer', 'admin'] %}
+          <a href="/officer/dashboard">Officer Queue</a>
+        {% else %}
+          <a href="/citizen/dashboard">Dashboard</a>
+          <a href="/citizen/submit">Report Issue</a>
+        {% endif %}
+        <form method="post" action="/logout" style="display:inline;">
+          <button type="submit">Logout ({{ user.full_name }})</button>
+        </form>
+      {% else %}
+        <a href="/login">Citizen Login</a>
+        <a href="/register">Register</a>
+        <a href="/staff/login">Officer Login</a>
+      {% endif %}
+      <select id="lang-switcher" aria-label="Language">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+        <option value="kn">ಕನ್ನಡ</option>
+      </select>
+    </div>
+  </nav>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+  <script src="/static/js/i18n.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

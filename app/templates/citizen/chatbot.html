@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="max-width:760px; margin:1rem auto;">
+  <h2>NagarMitra Civic AI Assistant (Domain-Locked)</h2>
+  <p style="color:var(--muted);">
+    Locked strictly to this Public Grievance Portal. Ask how to report potholes/water/garbage issues, track a ticket, check department SLAs, or upvote ward complaints. Off-topic or prompt-injection requests are automatically refused.
+  </p>
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1rem;">
+    <button type="button" class="btn btn-outline" data-quick-prompt="How do I report a pothole in my ward?">Report a Pothole</button>
+    <button type="button" class="btn btn-outline" data-quick-prompt="What are the SLA timelines for each department?">Department SLAs</button>
+    <button type="button" class="btn btn-outline" data-quick-prompt="How do I track my ticket status?">Track Ticket</button>
+  </div>
+  <div id="chat-box" class="chat-box">
+    <div class="chat-msg chat-bot">Namaste! Ask me anything about using NagarMitra to file or track a civic grievance.</div>
+  </div>
+  <form id="chat-form" class="inline-form">
+    <input id="chat-input" type="text" maxlength="500" placeholder="Ask about filing, tracking, SLAs, or ward upvotes..." required />
+    <button type="submit" class="btn btn-emerald">Send</button>
+  </form>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/chatbot.js"></script>
+{% endblock %}

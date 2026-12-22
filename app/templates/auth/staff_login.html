@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="max-width:460px; margin:2rem auto;">
+  <h2>Municipal Officer Login</h2>
+  {% if error %}<div class="alert-error">{{ error }}</div>{% endif %}
+  <form method="post" action="/staff/login">
+    <div class="form-group"><label>Official Email</label><input type="email" name="email" required /></div>
+    <div class="form-group"><label>Password</label><input type="password" name="password" required /></div>
+    <button type="submit" class="btn btn-saffron">Officer Sign In</button>
+  </form>
+</div>
+{% endblock %}
